@@ -1,0 +1,140 @@
+:root {
+  --romantic-red: #C21807;
+  --hot-pink: #FF69B4;
+  --blush-pink: #FADADD;
+  --lavender: #9370DB;
+  --sunshine-yellow: #FFD700;
+  --fresh-green: #228B22;
+  --soft-coral: #FF7F50;
+  --gold-accent: #DAA520;
+  --pure-white: #FFFFFF;
+  --text-dark: #333333;
+}
+
+
+/*================================
+GLOBAL STYLES
+================================*/
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--blush-pink);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+h1, h2 {
+  text-align: center;
+  color: var(--romantic-red);
+}
+p {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/*===============================
+NAV BAR
+==============================*/
+ /* Navbar */
+nav {
+  position: fixed;                /* keeps it stuck at the top */
+  top: 0;
+  left: 0;
+  width: 100%;                    /* full width across the page */
+  background: linear-gradient(to right, var(--hot-pink), var(--soft-coral));
+  background: rgba(255, 105, 180, 0.85); /* semi-transparent overlay */
+  backdrop-filter: blur(6px);     /* glassy blur effect */
+  padding: 15px 20px;
+  display: flex;                  /* logo + menu side by side */
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 0 0 12px 12px;   /* rounded bottom corners */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* subtle shadow */
+  z-index: 1000;                  /* stays above other elements */
+}
+
+
+/* Logo */
+.logo img {
+  height: 100px;
+  width: auto;
+}
+
+/* Navbar list */
+nav ul {
+  list-style: none;
+  display: flex;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li {
+  margin: 0 15px;
+}
+
+/* Navbar links */
+nav ul li a {
+  text-decoration: none;
+  color: var(--pure-white);       /* default text color */
+  font-weight: bold;
+  transition: color 0.3s ease;
+  position: relative;             /* needed for underline animation */
+}
+
+/* Hover effect: romantic red */
+nav ul li a:hover {
+  color:  #C21807; /* romantic red */
+}
+
+/* Active page highlight */
+nav ul li a.active {
+  color: var(--gold-accent);
+  border-bottom: 2px solid var(--gold-accent);
+}
+  
+/* Icon styling */
+.nav-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+  vertical-align: middle;
+  transition: transform 0.3s ease;
+}
+
+nav ul li a:hover .nav-icon {
+  transform: scale(1.2); /* zoom effect on hover */
+}
+
+/* Prevent content overlap */
+body {
+  padding-top: 80px; /* adjust to match navbar height */
+}
+
+ 
+/*================================
+HERO SECTION
+================================*/
+.hero {
+  background: url('your-floral-image.jpg') no-repeat center center/cover;
+  padding: 60px 20px;
+  text-align: center;
+  color: var(--pure-white);
+}
+.hero h6 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+.hero button {
+  background-color: var(--romantic-red);
+  color: var(--pure-white);
+  border: none;
+  padding: 12px 25px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.hero button:hover {
+  background-color: var(--soft-coral);
+}
+
