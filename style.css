@@ -23,7 +23,7 @@ body {
   color: var(--text-dark);
   line-height: 1.6;
 }
-h1, h2 {
+h1, h2, h3 {
   text-align: center;
   color: var(--romantic-red);
 }
@@ -31,6 +31,33 @@ p {
   max-width: 800px;
   margin: 0 auto;
   text-align: center;
+}
+
+/* Center all lists globally */
+ul, ol {
+  list-style-position: inside;   /* keeps bullets/numbers aligned with text */
+  text-align: center;            /* centers the list items */
+  margin: 20px auto;             /* adds spacing and auto-centers block */
+  padding: 0;                    /* removes default padding */
+  width: fit-content;            /* shrinks list width to its content */
+}
+
+/* Center all forms globally */
+form {
+  display: flex;              /* use flexbox for alignment */
+  flex-direction: column;     /* stack inputs vertically */
+  align-items: center;        /* center horizontally */
+  justify-content: center;    /* center vertically if parent has height */
+  margin: 20px auto;          /* auto margin centers the form block */
+  width: fit-content;         /* shrink to content width */
+}
+
+/* Center all buttons globally */
+button {
+  display: block;             /* make button a block element */
+  margin: 15px auto;          /* auto margin centers horizontally */
+  padding: 12px 24px;
+  border-radius: 8px;
 }
 
 /*===============================
@@ -54,8 +81,7 @@ nav {
   z-index: 1000;                  /* stays above other elements */
 }
 
-
-/* Logo */
+  /* Logo */
 .logo img {
   height: 100px;
   width: auto;
@@ -84,7 +110,7 @@ nav ul li a {
 
 /* Hover effect: romantic red */
 nav ul li a:hover {
-  color:  #C21807; /* romantic red */
+  color: #C21807; /* romantic red */
 }
 
 /* Active page highlight */
@@ -92,7 +118,7 @@ nav ul li a.active {
   color: var(--gold-accent);
   border-bottom: 2px solid var(--gold-accent);
 }
-  
+
 /* Icon styling */
 .nav-icon {
   width: 20px;
@@ -106,12 +132,69 @@ nav ul li a:hover .nav-icon {
   transform: scale(1.2); /* zoom effect on hover */
 }
 
-/* Prevent content overlap */
-body {
-  padding-top: 80px; /* adjust to match navbar height */
+/* Main Navbar */
+.main-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(to right, var(--hot-pink), var(--soft-coral));
+  backdrop-filter: blur(6px);
+  padding: 15px 20px;
+  display: flex;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  z-index: 1000;
 }
 
- 
+/* Sub Navbar (only on shop pages) */
+.sub-nav {
+  position: fixed;
+  top: 100px; /* sits inside the unused space below logo */
+  left: 0;
+  width: 100%;
+  background: linear-gradient(to right, var(--hot-pink), var(--soft-coral));
+  backdrop-filter: blur(6px);
+  padding: 10px 20px;
+  display: flex;
+  justify-content: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  z-index: 999;
+}
+
+.sub-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+}
+
+.sub-nav li {
+  margin: 0 15px;
+}
+
+.sub-nav a {
+  text-decoration: none;
+  color: var(--pure-white);
+  font-weight: bold;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.sub-nav a:hover {
+  color: #C21807;
+}
+
+.sub-nav a.active {
+  color: var(--gold-accent);
+  border-bottom: 2px solid var(--gold-accent);
+}
+
+/* Prevent content overlap */
+body {
+  padding-top: 140px; /* enough space for logo + both nav bars */
+}
+
 /*================================
 HERO SECTION
 ================================*/
