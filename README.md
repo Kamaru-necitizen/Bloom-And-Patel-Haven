@@ -26,6 +26,8 @@ The site offers a modern shopping experience with product listings, blog posts, 
 - **CSS3** → Styling and responsive layouts
 - **JavaScript (ES6)** → Interactivity (toggle hidden content, buttons)
 - **GitHub Pages** → Hosting the live site
+- **Local Storage**
+- **Git**
 
 ---
 
