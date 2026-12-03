@@ -84,15 +84,15 @@ nav {
   /* Logo */
 .logo img {
   height: 100px;
-  width: auto;
+  width: 700px;
 }
 
 /* Navbar list */
 nav ul {
   list-style: none;
   display: flex;
-  margin: 0;
-  padding: 0;
+  margin: 10;
+  padding: 10;
 }
 
 nav ul li {
