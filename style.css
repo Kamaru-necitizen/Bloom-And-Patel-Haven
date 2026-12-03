@@ -23,6 +23,11 @@ body {
   color: var(--text-dark);
   line-height: 1.6;
 }
+
+body.shop-page {
+  padding-top: 185px;   /* main nav + sub-nav */
+}
+
 h1, h2, h3 {
   text-align: center;
   color: var(--romantic-red);
@@ -84,7 +89,7 @@ nav {
   /* Logo */
 .logo img {
   height: 100px;
-  width: 700px;
+  width: 400px;
 }
 
 /* Navbar list */
@@ -115,8 +120,8 @@ nav ul li a:hover {
 
 /* Active page highlight */
 nav ul li a.active {
-  color: var(--gold-accent);
-  border-bottom: 2px solid var(--gold-accent);
+  color: #C21807; /* romantic red */
+  border-bottom: 2px solid #C21807;
 }
 
 /* Icon styling */
@@ -147,18 +152,20 @@ nav ul li a:hover .nav-icon {
   z-index: 1000;
 }
 
-/* Sub Navbar (only on shop pages) */
+ /* Sub Navbar (only on shop pages) */
 .sub-nav {
   position: fixed;
-  top: 100px; /* sits inside the unused space below logo */
+  top: 130px;                 /* right below the main navbar */
   left: 0;
   width: 100%;
   background: linear-gradient(to right, var(--hot-pink), var(--soft-coral));
   backdrop-filter: blur(6px);
-  padding: 10px 20px;
+  padding: 6px 20px;          /* slimmer than the main nav */
   display: flex;
-  justify-content: center;
+  justify-content: flex-start; /* runs from the left */
+  align-items: center;
   box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  border-radius: 0 0 12px 12px;
   z-index: 999;
 }
 
@@ -186,8 +193,8 @@ nav ul li a:hover .nav-icon {
 }
 
 .sub-nav a.active {
-  color: var(--gold-accent);
-  border-bottom: 2px solid var(--gold-accent);
+  color: #C21807; /* romantic red */
+  border-bottom: 2px solid #C21807;
 }
 
 /* Prevent content overlap */

@@ -3,7 +3,22 @@
 ABOUT PAGE SCRIPT
 =======================================*/
 
+document.addEventListener("DOMContentLoaded", () => {
+  // Get the current page's file name, e.g. "about.html"
+  let current = location.pathname.split("/").pop();
 
+  // If the URL ends with "/" (like the homepage), treat it as index.html
+  if (current === "") current = "index.html";
+
+  document.querySelectorAll("nav ul li a, .subnav ul li a").forEach(link => {
+    // Get just the file name from each link's href
+    const linkPage = link.getAttribute("href").split("/").pop();
+
+    if (linkPage === current) {
+      link.classList.add("active");
+    }
+  });
+});
 
 
 
