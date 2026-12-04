@@ -4,6 +4,38 @@ ABOUT PAGE SCRIPT
 =======================================*/
 
 document.addEventListener("DOMContentLoaded", () => {
+  const testimonialTrack = document.querySelector(".testimonial-grid");
+  const previousButton = document.querySelector(".testimonial-prev");
+  const nextButton = document.querySelector(".testimonial-next");
+
+  if (testimonialTrack && previousButton && nextButton) {
+    const getScrollAmount = () => {
+      const card = testimonialTrack.querySelector(".testimonial-card");
+      if (!card) return testimonialTrack.clientWidth;
+
+      const trackStyles = window.getComputedStyle(testimonialTrack);
+      return card.getBoundingClientRect().width + parseFloat(trackStyles.columnGap || trackStyles.gap || 0);
+    };
+
+    const updateControls = () => {
+      const maxScroll = testimonialTrack.scrollWidth - testimonialTrack.clientWidth;
+      previousButton.disabled = testimonialTrack.scrollLeft <= 1;
+      nextButton.disabled = testimonialTrack.scrollLeft >= maxScroll - 1;
+    };
+
+    previousButton.addEventListener("click", () => {
+      testimonialTrack.scrollBy({ left: -getScrollAmount(), behavior: "smooth" });
+    });
+
+    nextButton.addEventListener("click", () => {
+      testimonialTrack.scrollBy({ left: getScrollAmount(), behavior: "smooth" });
+    });
+
+    testimonialTrack.addEventListener("scroll", updateControls);
+    window.addEventListener("resize", updateControls);
+    updateControls();
+  }
+
   // Get the current page's file name, e.g. "about.html"
   let current = location.pathname.split("/").pop();
 

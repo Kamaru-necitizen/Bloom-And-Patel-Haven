@@ -6,8 +6,8 @@
     <title>BLOOM AND PATEL HAVEN</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
- <header>
+<body class="shop-page">
+  <header>
         <h1>BLOOM AND PATEL HAVEN</h1>
     <!-- Navigation Menu -->
       <nav>
@@ -22,22 +22,47 @@
         <li><a href="order.html">Order</a></li>
   </ul>
 </nav>
-
-<body class="shop-page"></body>   
-
   </header>
 
+  <main>
+    <section class="shop-categories" aria-labelledby="shop-categories-title">
+      <h2 id="shop-categories-title">Explore Our Collections</h2>
+      <p class="shop-intro">Find the perfect finishing touch for every moment.</p>
 
-   <section class="shop-buttons">
-  <button onclick="location.href='flowers.html'">Flowers</button>
-  <button onclick="location.href='vases.html'">Vases</button>
-  <button onclick="location.href='cards.html'">Cards</button>
-</section>
+      <div class="shop-category-grid">
+        <a class="shop-category-card" href="flowers.html">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4X79mFb2w9Vv_U1rjj-GG73EjQA4W_aajCf-iIqoEXA&s=10" alt="Colorful bouquet of flowers">
+          <div class="shop-category-content">
+            <h3>Flowers</h3>
+            <p>Fresh bouquets made to brighten every occasion.</p>
+            <span class="shop-category-link">Explore flowers <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
 
+        <a class="shop-category-card" href="vases.html">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnvQFggYI3UpaBAxPRntTCsG5VEEEilR80xIX7qG7VLA&s=10" alt="Elegant crystal vase">
+          <div class="shop-category-content">
+            <h3>Vases</h3>
+            <p>Beautiful vessels to display your favorite blooms.</p>
+            <span class="shop-category-link">Explore vases <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
 
- <section class="page-button">
-  <button onclick="location.href='order.html'">Place Your Order</button>
-</section>
+        <a class="shop-category-card" href="cards.html">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ4knWMlQuSHhJ1RMFSGl7umJW6i2SNxF2Qt5ruiUfFpg&s=10" alt="Colorful handmade birthday card">
+          <div class="shop-category-content">
+            <h3>Cards</h3>
+            <p>Thoughtful messages to make every gift personal.</p>
+            <span class="shop-category-link">Explore cards <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="page-button">
+      <button onclick="location.href='order.html'">Place Your Order</button>
+    </section>
+  </main>
 
 
 
