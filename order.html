@@ -55,21 +55,41 @@
   <!-- Cart Summary -->
   <section class="cart-summary">
     <h3>Cart Summary</h3>
-    <p>Selected items will appear here with prices.</p>
-    <p><strong>Subtotal:</strong> $0.00</p>
-    <p><strong>Delivery Fee:</strong> $0.00</p>
-    <p><strong>Total:</strong> $0.00</p>
-    <button>Edit Cart</button>
+    <ul class="cart-items" id="cart-items" aria-live="polite"></ul>
+    <p><strong>Subtotal:</strong> <span id="cart-subtotal">KSH 0</span></p>
+    <p><strong>Delivery Fee:</strong> Calculated after delivery details are provided.</p>
+    <p><strong>Total before delivery:</strong> <span id="cart-total">KSH 0</span></p>
+    <button id="clear-cart" type="button">Clear Cart</button>
   </section>
 
   <!-- Payment Options -->
   <section class="payment-options">
     <h3>Payment Options</h3>
-    <p>Select your preferred payment method:</p>
-    <label><input type="radio" name="payment" value="credit" required> Credit Card</label><br>
-    <label><input type="radio" name="payment" value="mobile"> Mobile Money</label><br>
-    <label><input type="radio" name="payment" value="paypal"> PayPal</label><br>
-    <button type="submit">Proceed to Payment</button>
+    <fieldset class="payment-methods">
+      <legend>Select your preferred payment method:</legend>
+      <label><input type="radio" name="payment" value="mpesa" checked> M-Pesa</label>
+      <label><input type="radio" name="payment" value="card"> Debit or credit card</label>
+      <label><input type="radio" name="payment" value="paypal"> PayPal</label>
+    </fieldset>
+
+    <div class="payment-details" data-payment-details="mpesa">
+      <h4>M-Pesa</h4>
+      <label for="mpesa-phone">Phone number for the M-Pesa prompt</label>
+      <input id="mpesa-phone" name="mpesa_phone" type="tel" autocomplete="tel" placeholder="+254 7XX XXX XXX">
+    </div>
+
+    <div class="payment-details" data-payment-details="card" hidden>
+      <h4>Debit or credit card</h4>
+      <p>Card details must be entered on Stripe’s secure checkout page. Do not enter card numbers or CVVs on this site.</p>
+    </div>
+
+    <div class="payment-details" data-payment-details="paypal" hidden>
+      <h4>PayPal</h4>
+      <p>You’ll sign in and approve payment on PayPal’s secure site. This page will not ask for your PayPal password.</p>
+    </div>
+
+    <p class="payment-setup-note" role="status">Payment processing is not connected yet. No payment will be taken from this page.</p>
+    <button type="button" disabled>Secure checkout setup pending</button>
   </section>
 
   <!-- Delivery Information -->
@@ -100,11 +120,15 @@
 
 
   <footer> 
-    <p>Follow us on:
-        <a href="https://www.facebook.com/bloomandpetalhaven" target="_blank">Facebook</a> |
-        <a href="https://www.instagram.com/bloomandpetalhaven" target="_blank">Instagram</a> |
-        <a href="https://www.twitter.com/bloomandpetalhaven" target="_blank">Twitter</a>
-    </p>
+    <p>Follow us:</p>
+    <div class="social-links" aria-label="Social media">
+     <a href="https://www.facebook.com/Enzo%20Maresca" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="social-icons.svg#facebook"></use></svg></a>
+     <a href="https://www.instagram.com/Whiz_kid" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="social-icons.svg#instagram"></use></svg></a>
+     <a href="https://www.twitter.com/bloomandpetalhaven" aria-label="X" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="social-icons.svg#twitter"></use></svg></a>
+     <a href="https://www.pinterest.com/shem/" aria-label="Pinterest" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="social-icons.svg#pinterest"></use></svg></a>
+     <a href="https://www.tiktok.com/@scylla" aria-label="TikTok" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="social-icons.svg#tiktok"></use></svg></a>
+     <a href="https://wa.me/254789686012" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="social-icons.svg#whatsapp"></use></svg></a>
+    </div>
     <p>&copy; 2026 Bloom and Petal Haven. All rights reserved.</p>
 </footer>
 
